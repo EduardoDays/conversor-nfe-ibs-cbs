@@ -74,7 +74,7 @@ tests/
 ## Limites conhecidos
 
 - O XML não foi validado com o XSD oficial nem com a SEFAZ.
-- O leiaute do DANFE foi feito com base em guias de terceiros sobre a NT 2026.010, não no PDF oficial.
+- O layout do DANFE foi feito com base em guias de terceiros sobre a NT 2026.010, não no PDF oficial.
 - A classificação usa só o NCM. Na vida real depende também do tipo de operação e do destinatário.
 - Não trata tributação monofásica, diferimento, compra governamental, IS por unidade nem contingência.
 - A tela usa o Tailwind por CDN: sem internet ela funciona, mas sem estilo.
