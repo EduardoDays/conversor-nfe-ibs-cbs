@@ -1,0 +1,36 @@
+{
+  "ide": {"cUF": "35", "cNF": "17391524", "natOp": "VENDA DE MERCADORIA", "serie": "1", "nNF": "12345",
+          "dhEmi": "2026-12-30T10:15:00-03:00", "tpAmb": "2"},
+  "emit": {
+    "CNPJ": "11222333000181", "xNome": "INDUSTRIA E COMERCIO MODELO FICTICIA LTDA", "xFant": "MODELO ALIMENTOS",
+    "enderEmit": {"xLgr": "RUA DOS EXEMPLOS", "nro": "100", "xCpl": "GALPAO 2", "xBairro": "DISTRITO INDUSTRIAL",
+                  "cMun": "3550308", "xMun": "SAO PAULO", "UF": "SP", "CEP": "01000000", "cPais": "1058",
+                  "xPais": "BRASIL", "fone": "1130000000"},
+    "IE": "111222333444"
+  },
+  "dest": {
+    "CNPJ": "99888777000100", "xNome": "NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL",
+    "enderDest": {"xLgr": "AVENIDA FICTICIA", "nro": "2500", "xBairro": "CENTRO", "cMun": "3509502",
+                  "xMun": "CAMPINAS", "UF": "SP", "CEP": "13000000", "cPais": "1058", "xPais": "BRASIL",
+                  "fone": "1930000000"},
+    "indIEDest": "1", "IE": "222333444555"
+  },
+  "itens": [
+    {"cProd": "CAF-001", "xProd": "CAFETEIRA ELETRICA 110V", "NCM": "85167100", "CFOP": "5101", "uCom": "UN",
+     "qCom": "10", "vUnCom": "180.00", "pICMS": "18", "pIPI": "6.5", "pPIS": "1.65", "pCOFINS": "7.60"},
+    {"cProd": "ARZ-005", "xProd": "ARROZ BRANCO TIPO 1 PACOTE 5KG", "NCM": "10063021", "CFOP": "5101", "uCom": "PCT",
+     "qCom": "100", "vUnCom": "24.90"},
+    {"cProd": "MEL-500", "xProd": "MEL NATURAL FRASCO 500G", "NCM": "04090000", "CFOP": "5101", "uCom": "UN",
+     "qCom": "40", "vUnCom": "32.50", "vDesc": "50.00", "pICMS": "18", "pPIS": "1.65", "pCOFINS": "7.60",
+     "infAdProd": "LOTE 2612A - VALIDADE 12/2028"},
+    {"cProd": "CRV-350", "xProd": "CERVEJA PILSEN LATA 350ML CAIXA COM 12", "NCM": "22030000", "CFOP": "5101", "uCom": "CX",
+     "qCom": "50", "vUnCom": "42.00", "pICMS": "20", "pIPI": "3.9", "pPIS": "1.65", "pCOFINS": "7.60"}
+  ],
+  "transp": {
+    "modFrete": "0",
+    "transporta": {"CNPJ": "44555666000181", "xNome": "TRANSPORTADORA MODELO LTDA", "IE": "333444555666",
+                   "xEnder": "RODOVIA EXEMPLO KM 10", "xMun": "JUNDIAI", "UF": "SP"},
+    "vol": {"qVol": "200", "esp": "VOLUMES", "marca": "MODELO", "pesoL": "780.000", "pesoB": "815.000"}
+  },
+  "infCpl": "DOCUMENTO DE EXEMPLO COM DADOS FICTICIOS. Pedido 4500012345."
+}

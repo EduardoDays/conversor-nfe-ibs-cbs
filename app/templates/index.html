@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor NF-e: IBS, CBS e IS</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-stone-100 text-stone-900 min-h-screen">
+  <main class="max-w-6xl mx-auto p-4 md:p-8 grid gap-6 md:grid-cols-[20rem_1fr]">
+    <section>
+      <h1 class="text-2xl font-bold">Conversor de NF-e</h1>
+      <p class="mt-1 text-sm text-stone-600">Envie a nota no leiaute antigo e receba o XML com IBS, CBS e IS e o novo DANFE.</p>
+
+      <form id="formulario" class="mt-6 space-y-4">
+        <label class="block text-sm font-medium">Arquivo XML ou JSON
+          <input type="file" name="arquivo" accept=".xml,.json" required
+                 class="mt-1 block w-full text-sm bg-white border border-stone-300 rounded p-2">
+        </label>
+        <label class="block text-sm font-medium">Cenário de alíquotas
+          <select name="cenario" class="mt-1 block w-full bg-white border border-stone-300 rounded p-2">
+            <option value="auto">Automático, pela data de emissão</option>
+            {% for nome, dados in cenarios.items() %}
+            <option value="{{ nome }}">{{ dados.descricao }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="w-full bg-emerald-800 hover:bg-emerald-900 disabled:opacity-50 text-white font-medium rounded p-2.5">Converter</button>
+      </form>
+      <p class="mt-3 text-sm">Sem arquivo? Baixe o exemplo em
+        <a class="underline text-emerald-800" href="/exemplo/xml">XML</a> ou
+        <a class="underline text-emerald-800" href="/exemplo/json">JSON</a>.</p>
+
+      <p id="erro" role="alert" hidden class="mt-4 bg-red-50 border border-red-300 text-red-900 text-sm rounded p-3"></p>
+
+      <div id="resumo" hidden class="mt-6 space-y-4">
+        <dl id="totais" class="bg-white border border-stone-300 rounded p-3 text-sm grid grid-cols-[1fr_auto] gap-y-1 tabular-nums"></dl>
+        <ul id="avisos" class="bg-amber-50 border border-amber-300 rounded p-3 pl-7 text-sm list-disc space-y-1"></ul>
+        <div class="flex gap-2">
+          <a id="baixar-pdf" class="flex-1 text-center bg-emerald-800 text-white rounded p-2 text-sm">Baixar PDF</a>
+          <a id="baixar-xml" class="flex-1 text-center border border-emerald-800 text-emerald-900 rounded p-2 text-sm">Baixar XML</a>
+        </div>
+      </div>
+      <p class="mt-6 text-xs text-stone-500">Alíquotas e classificações simuladas. Não use para emitir nota real.</p>
+    </section>
+
+    <section class="bg-white border border-stone-300 rounded min-h-[80vh] flex">
+      <p id="vazio" class="m-auto text-stone-500 text-sm">O DANFE aparece aqui depois da conversão.</p>
+      <iframe id="visor" hidden title="DANFE gerado" class="w-full rounded"></iframe>
+    </section>
+  </main>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+    const reais = (v) => Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const rotulos = {
+      vNF: "Total antigo (vNF)", vBCIBSCBS: "Base IBS/CBS", vCBS: "CBS", vIBSUF: "IBS UF",
+      vIBSMun: "IBS Município", vIS: "Imposto Seletivo", total_nota: "Total novo (vNFTot)",
+    };
+
+    el("formulario").addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const botao = evento.target.querySelector("button");
+      botao.disabled = true;
+      el("erro").hidden = true;
+      try {
+        const resposta = await fetch("/api/converter", { method: "POST", body: new FormData(evento.target) });
+        const dados = await resposta.json();
+        if (!resposta.ok) throw new Error(typeof dados.detail === "string" ? dados.detail : "Envio inválido.");
+        mostrar(dados);
+      } catch (erro) {
+        el("resumo").hidden = true;
+        el("visor").hidden = true;
+        el("vazio").hidden = false;
+        el("erro").textContent = erro.message;
+        el("erro").hidden = false;
+      } finally {
+        botao.disabled = false;
+      }
+    });
+
+    function mostrar(dados) {
+      el("totais").replaceChildren(...Object.entries(rotulos).flatMap(([tag, rotulo]) => {
+        const dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = rotulo;
+        dd.textContent = reais(dados.totais[tag]);
+        dd.className = "text-right font-medium";
+        return [dt, dd];
+      }));
+      el("avisos").replaceChildren(...dados.avisos.map((aviso) => {
+        const li = document.createElement("li");
+        li.textContent = aviso;
+        return li;
+      }));
+      el("avisos").hidden = dados.avisos.length === 0;
+      el("baixar-pdf").href = `/resultado/${dados.id}/pdf?baixar=true`;
+      el("baixar-xml").href = `/resultado/${dados.id}/xml?baixar=true`;
+      el("visor").src = `/resultado/${dados.id}/pdf#view=FitH`;
+      el("resumo").hidden = el("visor").hidden = false;
+      el("vazio").hidden = true;
+    }
+  </script>
+</body>
+</html>

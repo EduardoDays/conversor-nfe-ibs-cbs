@@ -1,0 +1,53 @@
+{
+  "_leia_me": "Regras SIMULADAS para o MVP. Aliquotas de 2026: NT 2025.002 (UB18-10 e UB56-10). Aliquota da CBS de 2027 e todo o Imposto Seletivo sao valores ficticios. Confira NCM x cClassTrib com a tabela oficial e com um contador.",
+
+  "crt_padrao": "3",
+
+  "cenarios": {
+    "2026": {
+      "descricao": "Ano de teste: CBS 0,9% e IBS 0,1%, sem somar no total da nota",
+      "vigente_desde": "2026-01-01",
+      "pIBSUF": "0.1000",
+      "pIBSMun": "0.0000",
+      "pCBS": "0.9000",
+      "aplicar_is": false,
+      "somar_no_total": false
+    },
+    "2027": {
+      "descricao": "Simulação de 2027: IBS 0,05% + 0,05%, CBS fictícia de 8,8% e Imposto Seletivo",
+      "vigente_desde": "2027-03-01",
+      "pIBSUF": "0.0500",
+      "pIBSMun": "0.0500",
+      "pCBS": "8.8000",
+      "aplicar_is": true,
+      "somar_no_total": true
+    }
+  },
+
+  "classificacoes": {
+    "000001": {"cst": "000", "reducao": "0", "descricao": "Tributação integral"},
+    "200003": {"cst": "200", "reducao": "100", "descricao": "Cesta básica nacional (LC 214/2025, Anexo I)"},
+    "200034": {"cst": "200", "reducao": "60", "descricao": "Alimentos com redução de 60% (LC 214/2025, Anexo VII)"}
+  },
+
+  "cclasstrib_padrao": "000001",
+
+  "ncm_para_cclasstrib": {
+    "100620": "200003",
+    "100630": "200003",
+    "071333": "200003",
+    "0901": "200003",
+    "170199": "200003",
+    "0409": "200034",
+    "190220": "200034",
+    "190230": "200034"
+  },
+
+  "imposto_seletivo": {
+    "2203": {"cst": "000", "cClassTribIS": "000001", "pIS": "10.0000"},
+    "2204": {"cst": "000", "cClassTribIS": "000001", "pIS": "12.0000"},
+    "2208": {"cst": "000", "cClassTribIS": "000001", "pIS": "20.0000"},
+    "220210": {"cst": "000", "cClassTribIS": "000001", "pIS": "5.0000"},
+    "2402": {"cst": "000", "cClassTribIS": "000001", "pIS": "50.0000"}
+  }
+}
